@@ -1,0 +1,164 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DigitalBalance.Views.MainWindow"
+        Width="1240"
+        Height="860"
+        MinWidth="1080"
+        MinHeight="760"
+        Title="Digital Balance">
+  <Grid RowDefinitions="Auto,*,Auto" Background="#000000">
+    <Border Background="#050505" Padding="28,20">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Digital Balance" FontSize="30" FontWeight="Bold" Foreground="#FFFFFF"/>
+          <TextBlock Text="Снижение зависимости от социальных сетей через мягкие ограничения и замещающие активности"
+                     FontSize="15"
+                     Foreground="#D8D8D8"
+                     TextWrapping="Wrap"/>
+        </StackPanel>
+        <Border Grid.Column="1" Background="#111111" Padding="18,10" CornerRadius="18" VerticalAlignment="Center" BorderBrush="#2F2F2F" BorderThickness="1">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Монеты" Foreground="#FFFFFF" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding CoinsBalance}" Foreground="#F7D774" FontWeight="Bold"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="360,*" Margin="24">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="18">
+          <Border Background="#0D0D0D" CornerRadius="22" Padding="22" BorderBrush="#262626" BorderThickness="1">
+            <StackPanel Spacing="14">
+              <TextBlock Text="Профиль" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF"/>
+              <TextBlock Text="Имя" Foreground="#F1F1F1"/>
+              <TextBox Text="{Binding ProfileName}" Background="#151515" Foreground="#FFFFFF" BorderBrush="#353535"/>
+              <TextBlock Text="Уровень зависимости (1-5)" Foreground="#F1F1F1"/>
+              <NumericUpDown Minimum="1" Maximum="5" Value="{Binding DependencyLevel}"/>
+              <TextBlock Text="Дневной лимит, мин" Foreground="#F1F1F1"/>
+              <NumericUpDown Minimum="15" Maximum="480" Increment="5" Value="{Binding DailyLimitMinutes}"/>
+              <TextBlock Text="Целевой лимит, мин" Foreground="#F1F1F1"/>
+              <NumericUpDown Minimum="15" Maximum="240" Increment="5" Value="{Binding TargetLimitMinutes}"/>
+              <TextBlock Text="Разрешённое окно" Foreground="#F1F1F1"/>
+              <TextBox Text="{Binding AllowedWindow}" Background="#151515" Foreground="#FFFFFF" BorderBrush="#353535"/>
+              <TextBlock Text="Дни отдыха" Foreground="#F1F1F1"/>
+              <TextBox Text="{Binding RestDays}" Background="#151515" Foreground="#FFFFFF" BorderBrush="#353535"/>
+              <TextBlock Text="Предпочтительные активности" Foreground="#F1F1F1"/>
+              <TextBox Text="{Binding PreferredActivities}" TextWrapping="Wrap" Background="#151515" Foreground="#FFFFFF" BorderBrush="#353535"/>
+              <Button Content="Сохранить профиль"
+                      Command="{Binding SaveProfileCommand}"
+                      Background="#1F1F1F"
+                      Foreground="White"
+                      BorderBrush="#3B3B3B"
+                      BorderThickness="1"
+                      CornerRadius="14"/>
+            </StackPanel>
+          </Border>
+
+          <Border Background="#0D0D0D" CornerRadius="22" Padding="22" BorderBrush="#262626" BorderThickness="1">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Статус" FontSize="22" FontWeight="Bold" Foreground="#FFFFFF"/>
+              <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="#F3F3F3"/>
+              <TextBlock Text="{Binding CurrentSuggestion}" TextWrapping="Wrap" Foreground="#D6D6D6"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled" Margin="22,0,0,0">
+        <StackPanel Spacing="18">
+          <Grid ColumnDefinitions="*,*">
+            <Border Background="#0D0D0D" CornerRadius="24" Padding="24" Margin="0,0,9,0" BorderBrush="#262626" BorderThickness="1">
+              <StackPanel Spacing="12">
+                <TextBlock Text="Сегодня" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF"/>
+                <TextBlock Text="{Binding TodayUsageMinutes, StringFormat='{}{0} мин'}" FontSize="42" FontWeight="Bold" Foreground="#FFFFFF"/>
+                <TextBlock Text="{Binding DailyLimitMinutes, StringFormat='Лимит: {0} мин'}" Foreground="#D0D0D0"/>
+                <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressPercent}" Height="18"/>
+                <TextBlock Text="{Binding RemainingMinutes, StringFormat='Осталось: {0} мин'}" Foreground="#FFFFFF"/>
+              </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#0D0D0D" CornerRadius="24" Padding="24" Margin="9,0,0,0" BorderBrush="#262626" BorderThickness="1">
+              <StackPanel Spacing="12">
+                <TextBlock Text="Прогресс" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF"/>
+                <TextBlock Text="{Binding WeeklyAverageMinutes, StringFormat='Среднее за неделю: {0} мин'}" Foreground="#E1E1E1"/>
+                <TextBlock Text="{Binding CleanDays, StringFormat='Чистых дней: {0} из 7'}" Foreground="#E1E1E1"/>
+                <TextBlock Text="{Binding TargetLimitMinutes, StringFormat='Цель: {0} мин в день'}" Foreground="#E1E1E1"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <Grid ColumnDefinitions="*,*">
+            <Border Background="#0D0D0D" CornerRadius="24" Padding="24" Margin="0,0,9,0" BorderBrush="#262626" BorderThickness="1">
+              <StackPanel Spacing="16">
+                <TextBlock Text="Быстрые действия" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF"/>
+                <WrapPanel Orientation="Horizontal" ItemWidth="220" ItemHeight="46">
+                  <Button Content="+15 мин Instagram" Command="{Binding AddFifteenMinutesCommand}" Margin="0,0,12,12" Background="#171717" Foreground="#FFFFFF" BorderBrush="#343434"/>
+                  <Button Content="+30 мин TikTok" Command="{Binding AddThirtyMinutesCommand}" Margin="0,0,12,12" Background="#171717" Foreground="#FFFFFF" BorderBrush="#343434"/>
+                  <Button Content="Достигнуть лимита" Command="{Binding SimulateLimitCommand}" Margin="0,0,12,12" Background="#171717" Foreground="#FFFFFF" BorderBrush="#343434"/>
+                  <Button Content="Обновить дашборд" Command="{Binding RefreshCommand}" Margin="0,0,12,12" Background="#171717" Foreground="#FFFFFF" BorderBrush="#343434"/>
+                  <Button Content="Сбросить день" Command="{Binding ResetTodayCommand}" Margin="0,0,12,12" Background="#171717" Foreground="#FFFFFF" BorderBrush="#343434"/>
+                  <Button Content="Купить +15 мин за 30 монет" Command="{Binding RedeemSkipCommand}" Margin="0,0,12,12" Background="#171717" Foreground="#FFFFFF" BorderBrush="#343434"/>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#0D0D0D" CornerRadius="24" Padding="24" Margin="9,0,0,0" BorderBrush="#262626" BorderThickness="1">
+              <StackPanel Spacing="12">
+                <TextBlock Text="План замещения" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF"/>
+                <ItemsControl ItemsSource="{Binding DailyPlan}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Background="#151515" CornerRadius="12" Padding="12" Margin="0,0,0,10" BorderBrush="#303030" BorderThickness="1">
+                        <TextBlock Text="{Binding .}" TextWrapping="Wrap" Foreground="#F3F3F3"/>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <Border Background="#101010" CornerRadius="24" Padding="24" IsVisible="{Binding IsLimitReached}" BorderBrush="#3A3A3A" BorderThickness="1">
+            <StackPanel Spacing="12">
+              <TextBlock Text="{Binding LimitTitle}" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF"/>
+              <TextBlock Text="{Binding LimitMessage}" TextWrapping="Wrap" Foreground="#F1F1F1"/>
+              <TextBlock Text="{Binding LimitSuggestion, StringFormat='Попробуйте: {0}'}" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+              <Button Content="Принять альтернативу и получить 10 монет"
+                      Command="{Binding AcceptSuggestionCommand}"
+                      HorizontalAlignment="Left"
+                      Background="#1F1F1F"
+                      Foreground="White"
+                      BorderBrush="#3B3B3B"
+                      BorderThickness="1"
+                      CornerRadius="14"/>
+            </StackPanel>
+          </Border>
+
+          <Border Background="#0D0D0D" CornerRadius="24" Padding="24" BorderBrush="#262626" BorderThickness="1">
+            <StackPanel Spacing="12">
+              <TextBlock Text="Последние сессии" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF"/>
+              <ItemsControl ItemsSource="{Binding RecentSessions}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,10">
+                      <TextBlock Text="{Binding Platform}" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Duration}" Margin="16,0,0,0" Foreground="#EFEFEF"/>
+                      <TextBlock Grid.Column="2" Text="{Binding Timestamp}" Margin="16,0,0,0" Foreground="#B8B8B8"/>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <Border Grid.Row="2" Background="#050505" Padding="18,10">
+      <TextBlock Text="Локальное offline-хранилище SQLite. На macOS приложение запускается командой dotnet run."
+                 Foreground="#FFFFFF"
+                 HorizontalAlignment="Center"/>
+    </Border>
+  </Grid>
+</Window>
